@@ -5,9 +5,10 @@
 ## تکنولوژی‌ها
 
 - **Next.js 16** (App Router) + TypeScript
-- **Tailwind CSS v4** — تم لوکس تیره + طلایی (`#0F0D0C` / `#D4AF7A`)
+- **Tailwind CSS v4** — تم لوکس تیره + طلایی
 - **Prisma** + **PostgreSQL**
-- سبد خرید با React Context + localStorage
+- سبد خرید + چک‌اوت + ثبت سفارش + کاهش موجودی
+- پنل ادمین ساده (CRUD محصولات + لیست سفارش‌ها)
 - RTL کامل + فونت Vazirmatn
 
 ## راه‌اندازی روی سرور Ubuntu
@@ -15,15 +16,11 @@
 ### ۱. پیش‌نیازها
 
 ```bash
-# Node.js 20+
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt install -y nodejs
-
-# Docker
-sudo apt install -y docker.io docker-compose-v2
+sudo apt install -y nodejs docker.io docker-compose-v2
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
-# سپس logout/login کنید
+# logout/login
 ```
 
 ### ۲. کلون و نصب
@@ -32,7 +29,7 @@ sudo usermod -aG docker $USER
 git clone https://github.com/MohammadEsmaeili-CS/avorgan-beauty.git
 cd avorgan-beauty
 cp .env.example .env
-# فایل .env را در صورت نیاز ویرایش کنید
+nano .env   # رمز دیتابیس و ADMIN_PASSWORD را عوض کنید
 
 npm install
 ```
@@ -40,57 +37,44 @@ npm install
 ### ۳. دیتابیس
 
 ```bash
-# بالا آوردن Postgres
 docker compose up -d
-
-# ساخت جداول
 npm run db:push
-
-# پر کردن داده‌های نمونه
 npm run db:seed
 ```
 
 ### ۴. اجرا
 
 ```bash
-# توسعه
-npm run dev
-
-# پروداکشن
-npm run build
-npm start
+npm run dev          # توسعه — http://localhost:3000
+# یا پروداکشن:
+npm run build && npm start
 ```
 
-سایت روی `http://localhost:3000` در دسترس است.
+## آدرس‌های مهم
 
-## ساختار فعلی
+| مسیر | توضیح |
+|------|--------|
+| `/` | صفحه اصلی |
+| `/products` | لیست محصولات |
+| `/checkout` | تسویه حساب و ثبت سفارش |
+| `/admin` | ورود پنل مدیریت |
+| `/admin/products` | مدیریت محصولات (افزودن/ویرایش/حذف) |
+| `/admin/orders` | لیست سفارش‌ها |
 
-| بخش | وضعیت |
-|-----|--------|
-| صفحه اصلی + هیرو لوکس | ✅ |
-| لیست محصولات + فیلتر دسته‌بندی | ✅ |
-| صفحه تکی محصول | ✅ |
-| سبد خرید (Drawer + localStorage) | ✅ |
-| افزودن به سبد از کارت و صفحه محصول | ✅ |
-| Prisma Schema کامل | ✅ |
-| Seed محصولات نمونه | ✅ |
-| پنل ادمین | ⏳ بعدی |
-| احراز هویت | ⏳ بعدی |
-| درگاه پرداخت SEP | ⏳ بعدی |
-| چک‌اوت و ثبت سفارش | ⏳ بعدی |
+رمز پیش‌فرض ادمین: `avorgan123` (در `.env` با `ADMIN_PASSWORD` عوض کنید)
+
+## امکانات فعلی
+
+- [x] صفحه اصلی و محصولات داینامیک
+- [x] سبد خرید (localStorage)
+- [x] چک‌اوت و ثبت سفارش
+- [x] کاهش خودکار موجودی هنگام ثبت سفارش
+- [x] پنل ادمین ساده برای CRUD محصولات
+- [x] مشاهده سفارش‌ها در پنل
+- [ ] درگاه پرداخت SEP
+- [ ] ثبت‌نام/ورود مشتری
+- [ ] تغییر وضعیت سفارش از پنل
 
 ## تم رنگی
 
-- پس‌زمینه: `#0F0D0C`
-- سطح: `#1A1715`
-- طلایی: `#D4AF7A`
-- متن: `#F5F0EB`
-- muted: `#8A8279`
-
-## دستورات مفید
-
-```bash
-npm run db:studio   # مشاهده دیتابیس در مرورگر
-npm run db:seed     # دوباره seed کردن
-docker compose logs -f db
-```
+- پس‌زمینه: `#0F0D0C` | طلایی: `#D4AF7A` | متن: `#F5F0EB`
