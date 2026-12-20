@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
+import { CartProvider } from "@/components/CartProvider";
+import { Header } from "@/components/Header";
+import { CartDrawer } from "@/components/CartDrawer";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
@@ -10,12 +13,12 @@ const vazirmatn = Vazirmatn({
 
 export const metadata: Metadata = {
   title: {
-    default: "Avorgan Beauty | زیبایی حرفه‌ای ناخن",
-    template: "%s | Avorgan Beauty",
+    default: "آوُرگان بیوتی | سیستم حرفه‌ای دیپ پودر",
+    template: "%s | آوُرگان بیوتی",
   },
   description:
-    "فروشگاه تخصصی محصولات آرایشی و سیستم دیپ پودر آوُرگان. مانیکور حرفه‌ای در خانه بدون دستگاه UV.",
-  keywords: ["دیپ پودر", "مانیکور", "ناخن", "آوُرگان", "Avorgan", "محصولات آرایشی"],
+    "فروشگاه رسمی آوُرگان بیوتی — سیستم دیپ پودر حرفه‌ای، محصولات مراقبت ناخن با کیفیت لوکس",
+  keywords: ["دیپ پودر", "ناخن", "آوُرگان", "Avorgan", "مراقبت ناخن"],
 };
 
 export default function RootLayout({
@@ -25,7 +28,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl" className={vazirmatn.variable}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen bg-[#0F0D0C] text-[#F5F0EB] antialiased">
+        <CartProvider>
+          <Header />
+          <main className="pt-16">{children}</main>
+          <CartDrawer />
+        </CartProvider>
+      </body>
     </html>
   );
 }

@@ -1,108 +1,96 @@
-# Avorgan Beauty
+# Avorgan Beauty — فروشگاه آنلاین
 
-فروشگاه آنلاین محصولات آرایشی و سیستم دیپ پودر  
-**برند:** Avorgan Beauty
-
----
+سایت داینامیک فروش محصولات آرایشی و سیستم دیپ پودر **آوُرگان بیوتی**.
 
 ## تکنولوژی‌ها
 
-- **Next.js 15** (App Router)
-- **Prisma** + PostgreSQL
-- **Tailwind CSS** (تم لوکس مشکی + طلایی)
-- **NextAuth** برای احراز هویت
-- **درگاه پرداخت سپ (سامان کیش)**
-- Docker برای دیتابیس
+- **Next.js 16** (App Router) + TypeScript
+- **Tailwind CSS v4** — تم لوکس تیره + طلایی (`#0F0D0C` / `#D4AF7A`)
+- **Prisma** + **PostgreSQL**
+- سبد خرید با React Context + localStorage
+- RTL کامل + فونت Vazirmatn
 
----
-
-## راه‌اندازی روی سرور Ubuntu 24.04
+## راه‌اندازی روی سرور Ubuntu
 
 ### ۱. پیش‌نیازها
 
 ```bash
-# آپدیت سیستم
-sudo apt update && sudo apt upgrade -y
-
-# نصب Node.js 20
+# Node.js 20+
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# نصب Docker و Docker Compose
+# Docker
 sudo apt install -y docker.io docker-compose-v2
+sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
-# بعد از این دستور یکبار لاگ‌اوت و لاگ‌این کنید
-
-# نصب Git
-sudo apt install -y git
+# سپس logout/login کنید
 ```
 
-### ۲. کلون کردن پروژه
+### ۲. کلون و نصب
 
 ```bash
-cd /var/www   # یا هر مسیری که دوست دارید
 git clone https://github.com/MohammadEsmaeili-CS/avorgan-beauty.git
 cd avorgan-beauty
-```
-
-### ۳. تنظیمات محیطی
-
-```bash
 cp .env.example .env
-nano .env
-```
+# فایل .env را در صورت نیاز ویرایش کنید
 
-مقادیر مهم را تغییر دهید:
-- رمز دیتابیس
-- `NEXTAUTH_SECRET` (یک رشته تصادفی بلند)
-- اطلاعات درگاه سپ (بعداً)
-
-### ۴. راه‌اندازی دیتابیس
-
-```bash
-docker compose up -d
-```
-
-### ۵. نصب پکیج‌ها و آماده‌سازی دیتابیس
-
-```bash
 npm install
-npx prisma generate
-npx prisma db push
 ```
 
-### ۶. اجرای پروژه (حالت توسعه)
+### ۳. دیتابیس
 
 ```bash
-npm run dev
+# بالا آوردن Postgres
+docker compose up -d
+
+# ساخت جداول
+npm run db:push
+
+# پر کردن داده‌های نمونه
+npm run db:seed
 ```
 
-سایت روی `http://IP-سرور:3000` در دسترس است.
+### ۴. اجرا
 
----
+```bash
+# توسعه
+npm run dev
 
-## ساختار پروژه (در حال ساخت)
+# پروداکشن
+npm run build
+npm start
+```
 
-- [x] اسکلت اولیه + Prisma Schema
-- [ ] ظاهر لوکس صفحه اصلی
-- [ ] سیستم محصولات داینامیک
-- [ ] سبد خرید
-- [ ] ثبت‌نام / ورود
-- [ ] پنل ادمین ساده فارسی
-- [ ] سیستم سفارش + موجودی
-- [ ] اتصال درگاه سپ
+سایت روی `http://localhost:3000` در دسترس است.
 
----
+## ساختار فعلی
 
-## رنگ‌های برند
+| بخش | وضعیت |
+|-----|--------|
+| صفحه اصلی + هیرو لوکس | ✅ |
+| لیست محصولات + فیلتر دسته‌بندی | ✅ |
+| صفحه تکی محصول | ✅ |
+| سبد خرید (Drawer + localStorage) | ✅ |
+| افزودن به سبد از کارت و صفحه محصول | ✅ |
+| Prisma Schema کامل | ✅ |
+| Seed محصولات نمونه | ✅ |
+| پنل ادمین | ⏳ بعدی |
+| احراز هویت | ⏳ بعدی |
+| درگاه پرداخت SEP | ⏳ بعدی |
+| چک‌اوت و ثبت سفارش | ⏳ بعدی |
 
-| نام | کد |
-|------|-----|
-| Background | `#0F0D0C` |
-| Gold Accent | `#D4AF7A` |
-| Cream | `#F5EDE0` |
-| Text Primary | `#F8F5F0` |
+## تم رنگی
 
----
+- پس‌زمینه: `#0F0D0C`
+- سطح: `#1A1715`
+- طلایی: `#D4AF7A`
+- متن: `#F5F0EB`
+- muted: `#8A8279`
 
-ساخته شده با ❤️ برای Avorgan Beauty
+## دستورات مفید
+
+```bash
+npm run db:studio   # مشاهده دیتابیس در مرورگر
+npm run db:seed     # دوباره seed کردن
+docker compose logs -f db
+```
